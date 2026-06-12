@@ -1,4 +1,5 @@
 import Image from "next/image";
+import {redirect} from "next/navigation";
 
 export default async function Home() {
     // const response = await fetch("http://localhost:3000/api/timer",{
@@ -8,7 +9,10 @@ export default async function Home() {
     //     next:{revalidate: 10}
     // });
     // const data = await response.json();
-
+    const isLoggedIn = true;
+    if(isLoggedIn) {
+        return redirect("/login");
+    }
     const [fresh, cached, revalidated] = await Promise.all([
         // always fresh
         fetch("http://localhost:3000/api/timer/utc", {
